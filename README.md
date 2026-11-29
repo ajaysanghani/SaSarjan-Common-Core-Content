@@ -14,7 +14,8 @@ install a pinned version, and a change reaches a site when that site upgrades an
 | IT Vidya     | itvidya.com     |
 | Incubator.in | incubator.in    |
 
-> **Status:** all shared content was approved on 2026-11-24 and can ship on the `latest` dist-tag.
+> **Status:** all shared content is approved (the v0.3 `/ecosystem` copy on 2026-11-29, everything
+> else on 2026-11-24) and can ship on the `latest` dist-tag.
 > New or reworded copy goes back to **draft** until approved again
 > ([content governance](docs/CONTENT-GOVERNANCE.md)); drafts can ship on `next` only.
 

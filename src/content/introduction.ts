@@ -36,16 +36,16 @@ export const participationInterests: readonly ParticipationInterest[] = [
 /**
  * Copy for the shared /ecosystem page.
  *
- * DRAFT: requires approval. v0.3 reworks the page from the owner's suggestions of 2026-11-25.
- * Lines marked "Owner-supplied" are verbatim from those suggestions; lines marked "Written for the
- * package" are new and need the owner's sign-off. Everything else was approved on 2026-11-24. The
- * hierarchy is referenced from `messaging.ts`, not repeated.
+ * v0.3 reworks the page from the owner's suggestions of 2026-11-25; the owner approved it on
+ * 2026-11-29. Lines marked "Owner-supplied" are verbatim from those suggestions; lines marked
+ * "Written for the package" were new in v0.3. The hierarchy is referenced from `messaging.ts`, not
+ * repeated.
  *
  * `title` and `lead` stay meaningful for the 0.1 layout and for sites that build page metadata from
  * them (`title` and `lead[0]`).
  */
 export const introductionContent: IntroductionContent = {
-  status: "draft",
+  status: "approved",
   eyebrow: "The SaSarjan ecosystem",
   title: hierarchy.approach,
   // Owner-supplied.
