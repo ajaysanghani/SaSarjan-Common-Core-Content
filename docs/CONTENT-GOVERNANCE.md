@@ -52,7 +52,9 @@ there once they are named.
 
 ## Sources of the current content
 
-All of it was approved by the repository owner (D4) on 2026-11-24, with no wording changes.
+All of it was approved by the repository owner (D4) on 2026-11-24, with no wording changes. The v0.3
+`/ecosystem` rework (hero, dimensions, journey and participation pathways, from the owner's
+suggestions of 2026-11-25) was approved on 2026-11-29.
 Nothing was invented. Since v0.2 most copy comes from the content brief
 ([prompts/content-brief.md](../prompts/content-brief.md)); a few short lines the brief asked for were
 written for the package and are marked `// Written for the package.` in the source.

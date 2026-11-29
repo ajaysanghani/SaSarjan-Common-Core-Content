@@ -1,5 +1,11 @@
 # @sasarjan/web-core
 
+## 0.3.1
+
+### Patch Changes
+
+- Approve the v0.3 `/ecosystem` copy, so the release can ship on the `latest` dist-tag. No wording changes.
+
 ## 0.3.0
 
 ### Minor Changes
