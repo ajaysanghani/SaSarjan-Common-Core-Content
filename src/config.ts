@@ -3,6 +3,7 @@ import type { SiteConfig } from "./config/types";
 import {
   ecosystemMessagingSchema,
   ecosystemSitesSchema,
+  familyContentSchema,
   footerContentSchema,
   introductionContentSchema,
   labelsSchema,
@@ -10,6 +11,7 @@ import {
 } from "./config/schema";
 import { ecosystemSites } from "./content/sites";
 import { introductionContent } from "./content/introduction";
+import { familyContent } from "./content/family";
 import { defaultLabels, footerContent } from "./content/footer";
 import { ecosystemMessaging } from "./content/messaging";
 
@@ -18,6 +20,7 @@ export {
   ecosystemSitesSchema,
   introductionContentSchema,
   footerContentSchema,
+  familyContentSchema,
   ecosystemMessagingSchema,
   labelsSchema,
   ecosystemIconKeys,
@@ -62,6 +65,9 @@ export function findDraftContent(): DraftItem[] {
   }
   if (footerContent.status === "draft")
     drafts.push({ path: "footerContent", label: "Shared footer content" });
+  if (familyContent.status === "draft") {
+    drafts.push({ path: "familyContent", label: "Lean footer: family heading and taglines" });
+  }
   return drafts;
 }
 
@@ -71,5 +77,6 @@ export function validateSharedContent(): void {
   ecosystemMessagingSchema.parse(ecosystemMessaging);
   introductionContentSchema.parse(introductionContent);
   footerContentSchema.parse(footerContent);
+  familyContentSchema.parse(familyContent);
   labelsSchema.parse(defaultLabels);
 }

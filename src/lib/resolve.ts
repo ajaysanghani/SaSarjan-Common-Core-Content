@@ -1,6 +1,6 @@
-import type { EcosystemSite, Labels, SiteConfig, SiteId } from "../config/types";
+import type { EcosystemSite, Labels, LinkItem, SiteConfig, SiteId } from "../config/types";
 import { ecosystemSites, getEcosystemSite } from "../content/sites";
-import { defaultLabels } from "../content/footer";
+import { defaultLabels, footerContent } from "../content/footer";
 
 export const DEFAULT_ECOSYSTEM_PATH = "/ecosystem";
 
@@ -37,6 +37,23 @@ export function resolveSites(options: {
   return sites
     .filter((site) => includeCurrentSite || site.id !== currentSiteId)
     .map((site) => ({ ...site, ...overrides?.[site.id] }));
+}
+
+/** The copyright line, contact email and policy links: the site's own, or else the shared ones. */
+export function resolveBottomLine(
+  site: SiteConfig,
+  labels: Required<Labels>,
+  year: number = new Date().getFullYear(),
+): { copyright: string; contactEmail: string | null; policyLinks: LinkItem[] } {
+  const footer = site.footer ?? {};
+  return {
+    copyright: formatTemplate(labels.copyright, {
+      years: copyrightYears(year, footer.launchYear),
+      holder: footer.copyrightHolder ?? footerContent.copyrightHolder ?? resolveSiteName(site),
+    }),
+    contactEmail: footer.contactEmail === undefined ? footerContent.contactEmail : footer.contactEmail,
+    policyLinks: footer.policyLinks ?? footerContent.policyLinks,
+  };
 }
 
 export function copyrightYears(currentYear: number, launchYear?: number): string {

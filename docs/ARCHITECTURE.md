@@ -16,7 +16,8 @@ src/
   index.ts                 entry "."        components, content, types (no zod)
   config.ts                entry "./config" defineSiteConfig, schemas, draft checks (zod)
   components/              SharedFooter, EcosystemLinks, IntroductionPage, SharedPageLayout, SafeLink
-  content/                 messaging.ts, sites.ts, introduction.ts, footer.ts (shared content + default labels)
+  content/                 messaging.ts, sites.ts, introduction.ts, footer.ts, family.ts (shared content + default
+                           labels), logos.ts (the seven logos' outlines)
   config/                  types.ts (public types), schema.ts (zod schemas)
   lib/                     url.ts (href allowlist), resolve.ts (defaults, merging)
   styles/shared.css        copied to dist/styles.css → "./styles.css"
@@ -77,7 +78,8 @@ plain `<a>`, because they go to other domains.
 - Tokens are `--swc-*` with defaults inside `var()` fallbacks, never declared on a class.
   A value set on any ancestor therefore reaches nested components, such as the `EcosystemLinks`
   inside `SharedFooter`. The prefix avoids collisions with sites' generic tokens like SaSarjan's `--bg`.
-- Fonts and body text colour inherit from the site.
+- Fonts and body text colour inherit from the site. The `lean` footer is the exception: its background,
+  text colours and logo taglines are fixed, so the logos look the same on all seven sites.
 
 The Next 15 example adds hostile global rules (`a { color: red }`, `h2 { font-size: 3rem }`,
 `ul { list-style: square }`). The browser check confirmed none of them reach the shared components.
@@ -92,6 +94,8 @@ Content is typed TypeScript data validated by zod schemas in tests and at releas
 | `content/sites.ts`        | the seven sites: id, name, native name, domain, canonical URL, description, headline, positioning, focus areas, category, icon key, role (`framework` for SaSarjan)                       |
 | `content/introduction.ts` | `/ecosystem` copy: 0.1 fields (eyebrow, title, lead, Vision, CoCreation, initiatives) plus the optional 0.2 sections (hero, systems diagram, participation, CoCreator, closing) and `seo` |
 | `content/footer.ts`       | ecosystem blurb, contact, copyright holder, policy links, brand line, CoCreator block, closing lines, default labels                                                                      |
+| `content/family.ts`       | the lean footer's heading, sub-line and the seven taglines, in the brand sheet's order                                                                                                    |
+| `content/logos.ts`        | outlines and colours of the seven logos, from the owner's brand kit; not text, so no `status`                                                                                             |
 | site `site.config.ts`     | per-site config, validated by `defineSiteConfig`, including the optional CoCreator destination (`cocreator`)                                                                              |
 
 Every content module has `status: "draft" | "approved"`. `pnpm check:drafts` fails while
@@ -117,11 +121,13 @@ have no `status`; every visible interface string, including the 0.2 ones, can be
 
 ## Accessibility
 
-- Landmarks: the `full` footer is a `<footer>` (contentinfo), and `band` is a labelled `<section>`, which
-  avoids a second contentinfo. Directories and link groups are labelled `<nav>` elements.
+- Landmarks: the `full` and `lean` footers are a `<footer>` (contentinfo), and `band` is a labelled
+  `<section>`, which avoids a second contentinfo. Directories and link groups are labelled `<nav>` elements.
 - The current site is marked `aria-current="true"` with a visible "You are here" badge.
 - Initiative icons are inline SVGs with `aria-hidden="true"` and `focusable="false"`; the name is always
   next to them. The brand line marks the Devanagari name with `lang="hi"`.
+- In the `lean` footer each logo is decorative SVG with the site's name as screen-reader text, and the tagline
+  is real text. "More" is a native `<details>`, so it works with a keyboard and without JavaScript.
 - The footer's CoCreator block is a plain `<div>` with an `<h2>`, not a `<section>`, so `full` has exactly
   one landmark of its own (contentinfo) and `band` one (region), plus labelled `<nav>`s.
 - `IntroductionPage` and `SharedPageLayout` render one `<h1>`, and each section is labelled by its `<h2>`.

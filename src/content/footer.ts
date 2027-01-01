@@ -1,4 +1,5 @@
 import type { FooterContent, Labels } from "../config/types";
+import { familyContent } from "./family";
 import { ecosystemMessaging } from "./messaging";
 import { ecosystemSites } from "./sites";
 
@@ -60,4 +61,7 @@ export const defaultLabels: Required<Labels> = {
   contributingInitiatives: "Initiatives",
   noDedicatedInitiative: "No dedicated initiative yet.",
   pathwayInitiatives: "Explore",
+  familyHeading: familyContent.heading,
+  familyTagline: familyContent.tagline,
+  more: "More",
 };

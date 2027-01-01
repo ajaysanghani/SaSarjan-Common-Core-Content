@@ -14,8 +14,9 @@ install a pinned version, and a change reaches a site when that site upgrades an
 | IT Vidya     | itvidya.com     |
 | Incubator.in | incubator.in    |
 
-> **Status:** all shared content is approved (the v0.3 `/ecosystem` copy on 2026-11-29, everything
-> else on 2026-11-24) and can ship on the `latest` dist-tag.
+> **Status:** the `lean` footer's heading and taglines are **draft** until the owner approves that
+> footer. All other shared content is approved (the v0.3 `/ecosystem` copy on 2026-11-29, everything
+> else on 2026-11-24).
 > New or reworded copy goes back to **draft** until approved again
 > ([content governance](docs/CONTENT-GOVERNANCE.md)); drafts can ship on `next` only.
 
@@ -82,7 +83,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-There are two footer variants:
+There are three footer variants:
+
+- **`variant="lean"`** is a complete, always white `<footer>` in three thin layers, about 220px tall
+  on a desktop and half a screen on a phone. It replaces the site's own footer. First your logo,
+  tagline and main links, with the rest of your links folded under "More"; then "SaSarjan Family" with
+  the other six logos and taglines; then one closing line.
 
 - **`variant="full"`** (default) is a complete `<footer>` landmark for a site without a footer of
   its own. It shows the brand line (SaSarjan | स सर्जन), the common introduction, "Explore the
@@ -93,7 +99,26 @@ There are two footer variants:
   site already has: the brand line and tagline, the seven-initiative directory, the CoCreator button
   (only with a destination) and one closing line.
 
-Every block can be turned off in `site.config.ts` under `footer.sections`:
+**Lean footer.** Set its links in `site.config.ts`, and pass a line the site has to show, such as a
+safety or consent note, as `notice`:
+
+```tsx
+footer: {
+  siteLinks: [/* all your link groups */],
+  mainLinks: [{ label: "Volunteer", href: "/volunteer" }], // up to six; default: the first six of siteLinks
+  contactEmail: "team@example.com",
+  policyLinks: [{ label: "Privacy", href: "/privacy" }],
+}
+
+<SharedFooter site={site} variant="lean" linkComponent={Link} notice="General guidance only." />
+```
+
+The logos are inline SVG from the owner's brand kit, so there are no image requests. Render the footer
+from a server component: inside a `"use client"` module the logo outlines are also sent as JavaScript.
+
+Every block can be turned off in `site.config.ts` under `footer.sections`. `lean` uses the keys
+`ecosystemIntro` (its "About the ecosystem" link), `ecosystemLinks` (the family), `cocreator`,
+`siteLinks`, `contact` and `policies`:
 
 | Key              | Block                                                 | Default                                  |
 | ---------------- | ----------------------------------------------------- | ---------------------------------------- |
@@ -103,9 +128,9 @@ Every block can be turned off in `site.config.ts` under `footer.sections`:
 | `ecosystemIntro` | Site name (`full`) and the "About the ecosystem" link | on                                       |
 | `ecosystemLinks` | Seven-initiative directory                            | on                                       |
 | `cocreator`      | "Become a CoCreator" block (needs `cocreator.href`)   | on                                       |
-| `siteLinks`      | Your link groups (`full`)                             | on                                       |
-| `contact`        | Contact email (`full`)                                | on                                       |
-| `policies`       | Policy links (`full`)                                 | on                                       |
+| `siteLinks`      | Your links (`full`, `lean`)                           | on                                       |
+| `contact`        | Contact email (`full`, `lean`)                        | on                                       |
+| `policies`       | Policy links (`full`, `lean`)                         | on                                       |
 | `closing`        | Closing lines (two in `full`, one in `band`)          | on                                       |
 
 **Condensed footer.** Pages that already show the tagline and introduction, such as `/ecosystem`,
@@ -178,7 +203,7 @@ already use them.
 
 | Export             | What it renders                                                            |
 | ------------------ | -------------------------------------------------------------------------- |
-| `SharedFooter`     | `full` footer landmark or `band` ecosystem section                         |
+| `SharedFooter`     | `lean` or `full` footer landmark, or `band` ecosystem section              |
 | `EcosystemLinks`   | `<nav>` of the seven sites: `grid`, `list`, `inline` or `directory` layout |
 | `EcosystemIcon`    | An initiative's decorative inline SVG icon (`icon` key from the directory) |
 | `DimensionIcon`    | A development dimension's decorative inline SVG icon (`dimension` key)     |
@@ -228,7 +253,10 @@ in 0.2, all optional:
 | `--swc-tint`                                                              | `/ecosystem` hero, framework card, CoCreator panel, icons  | `--swc-accent` at 7% over the page         |
 | `--swc-scroll-margin`                                                     | Space above a section reached by an in-page link           | `1.5rem`                                   |
 
-For a dark footer, set the footer tokens on `.swc-footer`. If you set `--swc-focus` on `:root` for
+The `lean` footer is white on every site, because its logos are drawn for white. It takes only
+`--swc-max-width` and `--swc-gutter` from these tokens.
+
+For a dark `full` or `band` footer, set the footer tokens on `.swc-footer`. If you set `--swc-focus` on `:root` for
 your light pages, also set `--swc-footer-focus` there so focus stays visible:
 
 ```css
@@ -245,8 +273,8 @@ Light and dark come only from these tokens; the stylesheet has no `prefers-color
 
 ## Translation
 
-Every interface string can be replaced through `labels`. Site names and descriptions can be replaced
-through `ecosystem.overrides`, and the introduction copy through the `content` prop of `IntroductionPage`.
+Every interface string can be replaced through `labels`. Site names, descriptions and taglines can be
+replaced through `ecosystem.overrides`, and the introduction copy through the `content` prop of `IntroductionPage`.
 
 ## Develop
 

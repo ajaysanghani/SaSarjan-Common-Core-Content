@@ -3,9 +3,11 @@ import {
   SiteConfigError,
   defineSiteConfig,
   ecosystemSitesSchema,
+  familyContentSchema,
   findDraftContent,
   validateSharedContent,
 } from "../src/config";
+import { familyContent } from "../src/content/family";
 import { ecosystemSites } from "../src/content/sites";
 import type { SiteConfig } from "../src/config/types";
 
@@ -87,6 +89,14 @@ describe("defineSiteConfig", () => {
     );
   });
 
+  it("accepts up to six main links for the lean footer", () => {
+    const mainLinks = Array.from({ length: 6 }, (_, i) => ({ label: `Link ${i}`, href: `/${i}` }));
+    const check = (links: typeof mainLinks) => () =>
+      defineSiteConfig({ siteId: "itvidya", footer: { mainLinks: links } });
+    expect(check(mainLinks)).not.toThrow();
+    expect(check([...mainLinks, { label: "Link 6", href: "/6" }])).toThrow(/footer\.mainLinks/);
+  });
+
   it("rejects an invalid contact email but allows null", () => {
     expect(() => defineSiteConfig({ siteId: "incubator", footer: { contactEmail: "nope" } })).toThrow();
     expect(() => defineSiteConfig({ siteId: "incubator", footer: { contactEmail: null } })).not.toThrow();
@@ -120,9 +130,17 @@ describe("shared content", () => {
     expect(ecosystemSitesSchema.safeParse(broken).success).toBe(false);
   });
 
-  it("reports no draft content", () => {
-    // All shared copy is approved (v0.3 /ecosystem copy on 2026-11-29); see docs/CONTENT-GOVERNANCE.md.
+  it("needs each of the seven sites once in the family", () => {
+    const parse = (members: typeof familyContent.members) =>
+      familyContentSchema.safeParse({ ...familyContent, members }).success;
+    expect(parse(familyContent.members)).toBe(true);
+    expect(parse(familyContent.members.slice(1))).toBe(false);
+    expect(parse([...familyContent.members.slice(1), familyContent.members[1]!])).toBe(false);
+  });
+
+  it("reports only the lean footer's copy as draft", () => {
+    // Everything else is approved (v0.3 /ecosystem copy on 2026-11-29); see docs/CONTENT-GOVERNANCE.md.
     // Reworded copy goes back to draft and fails this until approved again.
-    expect(findDraftContent()).toEqual([]);
+    expect(findDraftContent().map((item) => item.path)).toEqual(["familyContent"]);
   });
 });

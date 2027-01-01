@@ -6,7 +6,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <main>{children}</main>
-      <SharedFooter site={site} linkComponent={Link} />
+      <SharedFooter site={site} variant="lean" linkComponent={Link} />
     </>
   );
 }

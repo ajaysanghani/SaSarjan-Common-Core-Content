@@ -59,6 +59,8 @@ export interface EcosystemSiteOverride {
   positioning?: string;
   focusAreas?: string[];
   category?: string;
+  /** The line under the site's logo in the lean footer. */
+  tagline?: string;
 }
 
 /**
@@ -285,6 +287,17 @@ export interface FooterContent {
   closing?: string[];
 }
 
+/** Copy of the lean footer's row of logos. */
+export interface FamilyContent {
+  status: ContentStatus;
+  /** "SaSarjan Family" */
+  heading: string;
+  /** "Co-creating collective prosperity" */
+  tagline: string;
+  /** The seven sites in display order, each with the line under its logo. */
+  members: Array<{ siteId: SiteId; tagline: string }>;
+}
+
 /** Every user-visible string the components render that is not content. Override for translation. */
 export interface Labels {
   ecosystemNav: string;
@@ -320,24 +333,32 @@ export interface Labels {
   noDedicatedInitiative?: string;
   /** Heading of a participation pathway's initiative links. */
   pathwayInitiatives?: string;
+  /** Heading of the lean footer's row of logos. */
+  familyHeading?: string;
+  /** The line beside `familyHeading`. */
+  familyTagline?: string;
+  /** Button that unfolds the rest of the site's links in the lean footer. */
+  more?: string;
 }
 
-export type FooterVariant = "full" | "band";
+export type FooterVariant = "full" | "band" | "lean";
 
 /**
  * Turns footer blocks on or off. Every key is optional; unset keys use the defaults below.
  * Blocks that have nothing to show (no CoCreator destination, no link groups) stay hidden either way.
+ *
+ * `lean` has no brand line, tagline pair, introduction or closing lines, so it ignores those keys.
  */
 export interface FooterSections {
   /** The ecosystem lead: the site's name in `full`, and the "About the ecosystem" link. Default on. */
   ecosystemIntro?: boolean;
   /** The seven-initiative directory. Default on. */
   ecosystemLinks?: boolean;
-  /** The site's own link groups (`full` only). Default on. */
+  /** The site's own links (`full` and `lean`). Default on. */
   siteLinks?: boolean;
-  /** The contact email (`full` only). Default on. */
+  /** The contact email (`full` and `lean`). Default on. */
   contact?: boolean;
-  /** The policy links (`full` only). Default on. */
+  /** The policy links (`full` and `lean`). Default on. */
   policies?: boolean;
   /** The brand line, "SaSarjan | स सर्जन". Default on. */
   brand?: boolean;
@@ -368,8 +389,13 @@ export interface SiteConfig {
   cocreator?: CoCreatorLink;
   footer?: {
     sections?: FooterSections;
-    /** The site's own footer columns, shown by the `full` variant. */
+    /** The site's own footer columns. `full` shows them all; `lean` folds them under "More". */
     siteLinks?: LinkGroup[];
+    /**
+     * Up to six links beside the site's logo in the `lean` variant. Defaults to the first six of
+     * `siteLinks`. A link shown here is not repeated under "More".
+     */
+    mainLinks?: LinkItem[];
     /** Replaces the shared policy links. */
     policyLinks?: LinkItem[];
     /** Replaces the shared contact email; `null` hides it. */

@@ -5,6 +5,7 @@ import type {
   EcosystemIconKey,
   EcosystemMessaging,
   EcosystemSite,
+  FamilyContent,
   FooterContent,
   IntroductionContent,
   Labels,
@@ -145,6 +146,9 @@ const labelsShape = {
   contributingInitiatives: text.optional(),
   noDedicatedInitiative: text.optional(),
   pathwayInitiatives: text.optional(),
+  familyHeading: text.optional(),
+  familyTagline: text.optional(),
+  more: text.optional(),
 };
 
 export const labelsSchema: z.ZodType<Labels> = z.strictObject(labelsShape);
@@ -156,6 +160,7 @@ const siteOverride = z.strictObject({
   positioning: text.optional(),
   focusAreas: z.array(text).min(1).optional(),
   category: text.optional(),
+  tagline: text.optional(),
 });
 
 export const siteConfigSchema: z.ZodType<SiteConfig> = z.strictObject({
@@ -182,6 +187,7 @@ export const siteConfigSchema: z.ZodType<SiteConfig> = z.strictObject({
         })
         .optional(),
       siteLinks: z.array(linkGroup).optional(),
+      mainLinks: z.array(linkItem).max(6).optional(),
       policyLinks: z.array(linkItem).optional(),
       contactEmail: z.email().nullable().optional(),
       copyrightHolder: text.optional(),
@@ -282,4 +288,17 @@ export const footerContentSchema: z.ZodType<FooterContent> = z.strictObject({
     .optional(),
   cocreator: z.strictObject({ heading: text, body: text }).optional(),
   closing: z.array(text).min(1).optional(),
+});
+
+export const familyContentSchema: z.ZodType<FamilyContent> = z.strictObject({
+  status,
+  heading: text,
+  tagline: text,
+  members: z
+    .array(z.strictObject({ siteId: z.enum(siteIds), tagline: text.max(40) }))
+    .refine(
+      (members) =>
+        members.length === siteIds.length && new Set(members.map((m) => m.siteId)).size === siteIds.length,
+      "List each of the seven sites once",
+    ),
 });

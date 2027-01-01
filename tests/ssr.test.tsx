@@ -18,6 +18,23 @@ describe(`server rendering on React ${version}`, () => {
     ["SharedFooter full", <SharedFooter key="a" site={{ siteId: "sasarjan" }} year={2026} />],
     ["SharedFooter band", <SharedFooter key="b" site={{ siteId: "sasarjan" }} variant="band" />],
     [
+      "SharedFooter lean, with links, CoCreator and a notice",
+      <SharedFooter
+        key="j"
+        variant="lean"
+        year={2026}
+        notice="A notice"
+        site={{
+          siteId: "nanhasitara",
+          cocreator: { href: "/cocreate" },
+          footer: {
+            siteLinks: [{ heading: "Explore", links: [{ label: "Home", href: "/" }] }],
+            mainLinks: [{ label: "About", href: "/about" }],
+          },
+        }}
+      />,
+    ],
+    [
       "SharedFooter full, condensed, with CoCreator",
       <SharedFooter
         key="f"

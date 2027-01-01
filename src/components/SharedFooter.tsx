@@ -1,15 +1,16 @@
+import type { ReactNode } from "react";
 import type { FooterSections, FooterVariant, Labels, LinkComponent, SiteConfig } from "../config/types";
 import { footerContent } from "../content/footer";
 import { ecosystemMessaging } from "../content/messaging";
 import {
   DEFAULT_ECOSYSTEM_PATH,
-  copyrightYears,
   cx,
-  formatTemplate,
+  resolveBottomLine,
   resolveLabels,
   resolveSiteName,
 } from "../lib/resolve";
 import { EcosystemLinks } from "./EcosystemLinks";
+import { LeanFooter } from "./LeanFooter";
 import { SafeLink } from "./SafeLink";
 
 export interface SharedFooterProps {
@@ -17,6 +18,8 @@ export interface SharedFooterProps {
   /**
    * `full` renders a complete `<footer>` landmark for sites without their own footer.
    * `band` renders a compact ecosystem `<section>` to place inside or next to a site's existing footer.
+   * `lean` renders a complete, always white `<footer>` in three thin layers, with the seven logos. It
+   * replaces a site's own footer.
    */
   variant?: FooterVariant;
   /**
@@ -29,6 +32,11 @@ export interface SharedFooterProps {
   linkComponent?: LinkComponent;
   /** Year for the copyright line. Defaults to the current year at render time. */
   year?: number;
+  /**
+   * A line the site has to show, e.g. a safety or consent note. May contain links. `lean` only: it
+   * appears in the closing line.
+   */
+  notice?: ReactNode;
   className?: string;
 }
 
@@ -38,8 +46,21 @@ export function SharedFooter({
   condensed = false,
   linkComponent,
   year,
+  notice,
   className,
 }: SharedFooterProps) {
+  if (variant === "lean") {
+    return (
+      <LeanFooter
+        site={site}
+        condensed={condensed}
+        linkComponent={linkComponent}
+        year={year}
+        notice={notice}
+        className={className}
+      />
+    );
+  }
   return variant === "band" ? (
     <EcosystemBand site={site} condensed={condensed} linkComponent={linkComponent} className={className} />
   ) : (
@@ -53,7 +74,7 @@ export function SharedFooter({
   );
 }
 
-type BlockProps = Omit<SharedFooterProps, "variant">;
+type BlockProps = Omit<SharedFooterProps, "variant" | "notice">;
 
 interface ResolvedBlocks {
   /** The site's name (`full`). */
@@ -221,11 +242,8 @@ function FullFooter({ site, condensed = false, linkComponent, year, className }:
   const blocks = resolveBlocks(footer.sections, "full", condensed);
   const siteName = resolveSiteName(site);
   const ecosystemPath = site.ecosystemPath ?? DEFAULT_ECOSYSTEM_PATH;
-  const contactEmail = footer.contactEmail === undefined ? footerContent.contactEmail : footer.contactEmail;
-  const policyLinks = footer.policyLinks ?? footerContent.policyLinks;
+  const { copyright, contactEmail, policyLinks } = resolveBottomLine(site, labels, year);
   const siteLinks = blocks.siteLinks ? (footer.siteLinks ?? []) : [];
-  const holder = footer.copyrightHolder ?? footerContent.copyrightHolder ?? siteName;
-  const years = copyrightYears(year ?? new Date().getFullYear(), footer.launchYear);
   const cocreator = blocks.cocreator && site.cocreator ? footerContent.cocreator : undefined;
   const showContact = blocks.contact && Boolean(contactEmail);
   const showLead = blocks.brand || blocks.tagline || blocks.introduction || blocks.about;
@@ -324,7 +342,7 @@ function FullFooter({ site, condensed = false, linkComponent, year, className }:
       ) : null}
 
       <div className="swc-footer__bottom">
-        <p className="swc-footer__copyright">{formatTemplate(labels.copyright, { years, holder })}</p>
+        <p className="swc-footer__copyright">{copyright}</p>
         {blocks.policies && policyLinks.length > 0 ? (
           <nav aria-label={labels.policiesNav}>
             <ul className="swc-footer__policies">

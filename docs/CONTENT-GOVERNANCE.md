@@ -39,13 +39,14 @@ To change content:
 
 ## Owners
 
-| Content                                        | File                          | Owner (to confirm)           |
-| ---------------------------------------------- | ----------------------------- | ---------------------------- |
-| Messaging hierarchy, common introduction       | `src/content/messaging.ts`    | SaSarjan                     |
-| Ecosystem directory: names, URLs, descriptions | `src/content/sites.ts`        | each site's owner + SaSarjan |
-| `/ecosystem` copy                              | `src/content/introduction.ts` | SaSarjan                     |
-| Footer blurb, contact, copyright, policies     | `src/content/footer.ts`       | SaSarjan + legal             |
-| Interface labels                               | `src/content/footer.ts`       | package maintainers          |
+| Content                                        | File                                            | Owner (to confirm)           |
+| ---------------------------------------------- | ----------------------------------------------- | ---------------------------- |
+| Messaging hierarchy, common introduction       | `src/content/messaging.ts`                      | SaSarjan                     |
+| Ecosystem directory: names, URLs, descriptions | `src/content/sites.ts`                          | each site's owner + SaSarjan |
+| `/ecosystem` copy                              | `src/content/introduction.ts`                   | SaSarjan                     |
+| Footer blurb, contact, copyright, policies     | `src/content/footer.ts`                         | SaSarjan + legal             |
+| Lean footer: family heading, taglines, logos   | `src/content/family.ts`, `src/content/logos.ts` | SaSarjan                     |
+| Interface labels                               | `src/content/footer.ts`                         | package maintainers          |
 
 `.github/CODEOWNERS` requests review from the repository owner on every PR. Add the content owners
 there once they are named.
@@ -54,7 +55,8 @@ there once they are named.
 
 All of it was approved by the repository owner (D4) on 2026-11-24, with no wording changes. The v0.3
 `/ecosystem` rework (hero, dimensions, journey and participation pathways, from the owner's
-suggestions of 2026-11-25) was approved on 2026-11-29.
+suggestions of 2026-11-25) was approved on 2026-11-29. The lean footer's copy (`family.ts`) is **draft**
+until the owner approves that footer.
 Nothing was invented. Since v0.2 most copy comes from the content brief
 ([prompts/content-brief.md](../prompts/content-brief.md)); a few short lines the brief asked for were
 written for the package and are marked `// Written for the package.` in the source.
@@ -71,6 +73,8 @@ written for the package and are marked `// Written for the package.` in the sour
 | `introductionContent.eyebrow`                                                             | Unchanged from 0.1                                                                                                                                                                            |
 | Footer brand line, CoCreator block, closing                                               | Content brief, "Footer copy"                                                                                                                                                                  |
 | Footer ecosystem blurb (0.1 layout)                                                       | 10xGrowth `@platform/ui` Footer                                                                                                                                                               |
+| Lean footer heading, sub-line and taglines (`family.ts`)                                  | The owner's brand sheet of 2026-12-29, word for word                                                                                                                                          |
+| The seven logos (`logos.ts`)                                                              | The owner's brand kit of 2026-12-31 (`ajaysanghani/sasarjan-family-logos-brand-kit`), the files the site headers use. Flower unchanged; lettering rounded to whole units                      |
 | New labels                                                                                | Content brief ("Explore website", "Become a CoCreator", "Explore Our Initiatives", "Explore the SaSarjan Ecosystem"); "Focus areas" and "Overarching framework" written for the package       |
 | Canonical URLs                                                                            | Unchanged (decision D2). sevapremi: `www.` (repo canonical); 10xgrowth, itvidya, sasarjan: bare domain (repo config); talentexcel, nanhasitara, incubator: **not found, assumed bare domain** |
 
