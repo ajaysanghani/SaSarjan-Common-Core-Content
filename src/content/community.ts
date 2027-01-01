@@ -2,11 +2,11 @@ import type { CommunityContent } from "../config/types";
 
 /**
  * The lean footer's banner and WhatsApp invite. The banner's two lines and the link are the owner's own
- * words of 2027-01-01. The invite's heading, text and button are written for the package. Draft until
- * the owner approves the pictures.
+ * words of 2027-01-01. The invite's heading, text and button are written for the package. The
+ * owner approved it on 2027-01-01, after seeing pictures of it on Nanha Sitara.
  */
 export const communityContent: CommunityContent = {
-  status: "draft",
+  status: "approved",
   heading: "Bharat SaSarjan",
   tagline: "Together, let us solve the unsolved problems",
   invite: {

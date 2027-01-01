@@ -138,9 +138,9 @@ describe("shared content", () => {
     expect(parse([...familyContent.members.slice(1), familyContent.members[1]!])).toBe(false);
   });
 
-  it("reports only the lean footer's banner and invite as draft", () => {
-    // All other shared copy is approved; see docs/CONTENT-GOVERNANCE.md. Reworded copy goes back to
-    // draft and fails this until approved again. Once the owner approves the banner, expect [].
-    expect(findDraftContent().map((draft) => draft.path)).toEqual(["communityContent"]);
+  it("reports no draft content", () => {
+    // All shared copy is approved (the lean footer's on 2027-01-01); see docs/CONTENT-GOVERNANCE.md.
+    // Reworded copy goes back to draft and fails this until approved again.
+    expect(findDraftContent()).toEqual([]);
   });
 });

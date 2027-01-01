@@ -58,6 +58,7 @@ All of it was approved by the repository owner (D4) on 2026-11-24, with no wordi
 `/ecosystem` rework (hero, dimensions, journey and participation pathways, from the owner's
 suggestions of 2026-11-25) was approved on 2026-11-29, and the lean footer's copy (`family.ts`)
 on 2027-01-01, together with pictures of that footer on all seven sites.
+Its banner and WhatsApp invite (`community.ts`) were approved the same day, with pictures on Nanha Sitara.
 Nothing was invented. Since v0.2 most copy comes from the content brief
 ([prompts/content-brief.md](../prompts/content-brief.md)); a few short lines the brief asked for were
 written for the package and are marked `// Written for the package.` in the source.
@@ -75,7 +76,7 @@ written for the package and are marked `// Written for the package.` in the sour
 | Footer brand line, CoCreator block, closing                                               | Content brief, "Footer copy"                                                                                                                                                                  |
 | Footer ecosystem blurb (0.1 layout)                                                       | 10xGrowth `@platform/ui` Footer                                                                                                                                                               |
 | Lean footer heading, sub-line and taglines (`family.ts`)                                  | The owner's brand sheet of 2026-12-29, word for word                                                                                                                                          |
-| Lean footer banner and WhatsApp link (`community.ts`)                                     | The owner's message of 2027-01-01, word for word. The invite's heading, text and button were **written for the package**. **Draft**                                                           |
+| Lean footer banner and WhatsApp link (`community.ts`)                                     | The owner's message of 2027-01-01, word for word. The invite's heading, text and button were **written for the package**.                                                                     |
 | The seven logos (`logos.ts`)                                                              | The owner's brand kit of 2026-12-31 (`ajaysanghani/sasarjan-family-logos-brand-kit`), the files the site headers use. Flower unchanged; lettering rounded to whole units                      |
 | New labels                                                                                | Content brief ("Explore website", "Become a CoCreator", "Explore Our Initiatives", "Explore the SaSarjan Ecosystem"); "Focus areas" and "Overarching framework" written for the package       |
 | Canonical URLs                                                                            | Unchanged (decision D2). sevapremi: `www.` (repo canonical); 10xgrowth, itvidya, sasarjan: bare domain (repo config); talentexcel, nanhasitara, incubator: **not found, assumed bare domain** |
