@@ -1,4 +1,5 @@
 import type { FooterContent, Labels } from "../config/types";
+import { communityContent } from "./community";
 import { familyContent } from "./family";
 import { ecosystemMessaging } from "./messaging";
 import { ecosystemSites } from "./sites";
@@ -64,4 +65,9 @@ export const defaultLabels: Required<Labels> = {
   familyHeading: familyContent.heading,
   familyTagline: familyContent.tagline,
   more: "More",
+  bannerHeading: communityContent.heading,
+  bannerTagline: communityContent.tagline,
+  communityHeading: communityContent.invite.heading,
+  communityText: communityContent.invite.text,
+  communityAction: communityContent.invite.action,
 };

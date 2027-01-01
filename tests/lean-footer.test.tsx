@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SharedFooter, familyContent, getEcosystemSite } from "../src";
+import { SharedFooter, communityContent, familyContent, getEcosystemSite } from "../src";
 import type { SharedFooterProps, SiteConfig, SiteId } from "../src";
 import { siteIds } from "../src/config";
 
@@ -57,13 +57,14 @@ describe("lean footer: the family", () => {
     },
   );
 
-  it("sends the flower's outline once and reuses it for the other six logos", () => {
+  it("sends the flower's outline once and reuses it for the other logos, the ruler and the banner", () => {
     const { root } = renderLean({ siteId: "sevapremi" });
     const art = root.querySelectorAll("svg");
-    expect(art).toHaveLength(14);
-    art.forEach((svg) => expect(svg).toHaveAttribute("aria-hidden", "true"));
+    // Seven logos in two parts, the ruler's flower, the banner's flower and WhatsApp's mark.
+    expect(art).toHaveLength(17);
+    art.forEach((svg) => expect(svg.closest('[aria-hidden="true"]')).not.toBeNull());
     expect(root.querySelectorAll("path#swc-flower")).toHaveLength(1);
-    expect(root.querySelectorAll('use[href="#swc-flower"]')).toHaveLength(6);
+    expect(root.querySelectorAll('use[href="#swc-flower"]')).toHaveLength(8);
   });
 
   it("opens the sister sites in a new tab only when configured", () => {
@@ -174,12 +175,50 @@ describe("lean footer: the closing line", () => {
           siteLinks: false,
           contact: false,
           policies: false,
+          community: false,
         },
       },
     });
     expect(within(root).queryByRole("navigation")).toBeNull();
     expect(within(root).getAllByRole("link")).toHaveLength(1);
     expect(within(root).getByText("© 2026–2027 Nanha Sitara")).toBeInTheDocument();
+  });
+});
+
+describe("lean footer: rulers, banner and WhatsApp invite", () => {
+  it("runs in order: ruler, links, family, banner and invite, ruler, closing line", () => {
+    const { root } = renderLean({ siteId: "nanhasitara", footer: { siteLinks } });
+    const order = [
+      ".swc-lean__ruler--open",
+      ".swc-lean__site",
+      ".swc-lean__family",
+      ".swc-lean__banner",
+      ".swc-lean__invite",
+      ".swc-lean__ruler:not(.swc-lean__ruler--open)",
+      ".swc-lean__closing",
+    ].map((selector) => root.querySelector(selector)!);
+    order.slice(1).forEach((element, index) => {
+      expect(order[index]!.compareDocumentPosition(element)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+  });
+
+  it("shows the owner's words and links to the community", () => {
+    const { root } = renderLean({ siteId: "sasarjan" });
+    expect(within(root).getByRole("heading", { level: 2, name: "Bharat SaSarjan" })).toBeInTheDocument();
+    expect(within(root).getByText("Together, let us solve the unsolved problems")).toBeInTheDocument();
+    expect(
+      within(root).getByRole("link", { name: "Join now: Bharat SaSarjan WhatsApp Community" }),
+    ).toHaveAttribute("href", communityContent.invite.href);
+  });
+
+  it("lets a site word the invite for its own readers, or leave the row out", () => {
+    renderLean({ siteId: "nanhasitara", labels: { communityText: "For adults." } });
+    expect(screen.getByText("For adults.")).toBeInTheDocument();
+    expect(screen.queryByText(communityContent.invite.text)).toBeNull();
+    document.body.replaceChildren();
+    const { root } = renderLean({ siteId: "nanhasitara", footer: { sections: { community: false } } });
+    expect(root.querySelector(".swc-lean__community")).toBeNull();
+    expect(root.querySelectorAll(".swc-lean__ruler")).toHaveLength(2);
   });
 });
 

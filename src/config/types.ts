@@ -298,6 +298,24 @@ export interface FamilyContent {
   members: Array<{ siteId: SiteId; tagline: string }>;
 }
 
+/** Copy of the lean footer's banner and the WhatsApp community invite beside it. */
+export interface CommunityContent {
+  status: ContentStatus;
+  /** "Bharat SaSarjan" */
+  heading: string;
+  /** "Together, let us solve the unsolved problems" */
+  tagline: string;
+  invite: {
+    heading: string;
+    /** One short line on who it is for or what happens there. */
+    text: string;
+    /** Text of the button. */
+    action: string;
+    /** The community's invite link. */
+    href: string;
+  };
+}
+
 /** Every user-visible string the components render that is not content. Override for translation. */
 export interface Labels {
   ecosystemNav: string;
@@ -339,6 +357,16 @@ export interface Labels {
   familyTagline?: string;
   /** Button that unfolds the rest of the site's links in the lean footer. */
   more?: string;
+  /** Heading of the lean footer's banner. */
+  bannerHeading?: string;
+  /** The line under `bannerHeading`. */
+  bannerTagline?: string;
+  /** Heading of the WhatsApp invite beside the banner. */
+  communityHeading?: string;
+  /** The line under `communityHeading`. Say who the community is for when your readers need to know. */
+  communityText?: string;
+  /** Button of the WhatsApp invite. `communityHeading` is read aloud after it. */
+  communityAction?: string;
 }
 
 export type FooterVariant = "full" | "band" | "lean";
@@ -373,6 +401,8 @@ export interface FooterSections {
   cocreator?: boolean;
   /** The closing lines: both in `full`, one in `band`. Default on. */
   closing?: boolean;
+  /** The Bharat SaSarjan banner and WhatsApp invite (`lean`). Default on. */
+  community?: boolean;
 }
 
 /**

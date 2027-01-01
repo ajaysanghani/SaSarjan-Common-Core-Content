@@ -20,6 +20,7 @@ export { SafeLink, type SafeLinkProps } from "./components/SafeLink";
 export { ecosystemSites, getEcosystemSite } from "./content/sites";
 export { introductionContent, introductionMetadata, participationInterests } from "./content/introduction";
 export { footerContent, defaultLabels } from "./content/footer";
+export { communityContent } from "./content/community";
 export { familyContent } from "./content/family";
 export { ecosystemMessaging } from "./content/messaging";
 export { classifyHref, isSafeHref, type HrefKind } from "./lib/url";
@@ -27,6 +28,7 @@ export { classifyHref, isSafeHref, type HrefKind } from "./lib/url";
 export type {
   CoCreatorLink,
   CoCreatorSection,
+  CommunityContent,
   ContentItem,
   ContentStatus,
   DevelopmentDimension,

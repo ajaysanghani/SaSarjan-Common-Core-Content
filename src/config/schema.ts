@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { classifyHref, hostOf } from "../lib/url";
 import type {
+  CommunityContent,
   DevelopmentDimension,
   EcosystemIconKey,
   EcosystemMessaging,
@@ -149,6 +150,11 @@ const labelsShape = {
   familyHeading: text.optional(),
   familyTagline: text.optional(),
   more: text.optional(),
+  bannerHeading: text.optional(),
+  bannerTagline: text.optional(),
+  communityHeading: text.optional(),
+  communityText: text.optional(),
+  communityAction: text.optional(),
 };
 
 export const labelsSchema: z.ZodType<Labels> = z.strictObject(labelsShape);
@@ -184,6 +190,7 @@ export const siteConfigSchema: z.ZodType<SiteConfig> = z.strictObject({
           introduction: z.boolean().optional(),
           cocreator: z.boolean().optional(),
           closing: z.boolean().optional(),
+          community: z.boolean().optional(),
         })
         .optional(),
       siteLinks: z.array(linkGroup).optional(),
@@ -288,6 +295,21 @@ export const footerContentSchema: z.ZodType<FooterContent> = z.strictObject({
     .optional(),
   cocreator: z.strictObject({ heading: text, body: text }).optional(),
   closing: z.array(text).min(1).optional(),
+});
+
+export const communityContentSchema: z.ZodType<CommunityContent> = z.strictObject({
+  status,
+  heading: text.max(40),
+  tagline: text.max(80),
+  invite: z.strictObject({
+    heading: text.max(60),
+    text: text.max(80),
+    action: text.max(24),
+    href: safeHref.refine(
+      (href) => classifyHref(href) === "external",
+      "href must be an https:// invite link",
+    ),
+  }),
 });
 
 export const familyContentSchema: z.ZodType<FamilyContent> = z.strictObject({
