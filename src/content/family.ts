@@ -2,12 +2,11 @@ import type { FamilyContent } from "../config/types";
 
 /**
  * The lean footer's copy, word for word from the owner's brand sheet of 2026-12-29: the heading, its
- * sub-line, and each site's tagline, in the sheet's order.
- *
- * DRAFT until the owner approves the lean footer.
+ * sub-line, and each site's tagline, in the sheet's order. The owner approved it with the lean footer
+ * on 2027-01-01.
  */
 export const familyContent: FamilyContent = {
-  status: "draft",
+  status: "approved",
   heading: "SaSarjan Family",
   tagline: "Co-creating collective prosperity",
   members: [

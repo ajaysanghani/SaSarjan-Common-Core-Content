@@ -55,8 +55,8 @@ there once they are named.
 
 All of it was approved by the repository owner (D4) on 2026-11-24, with no wording changes. The v0.3
 `/ecosystem` rework (hero, dimensions, journey and participation pathways, from the owner's
-suggestions of 2026-11-25) was approved on 2026-11-29. The lean footer's copy (`family.ts`) is **draft**
-until the owner approves that footer.
+suggestions of 2026-11-25) was approved on 2026-11-29, and the lean footer's copy (`family.ts`)
+on 2027-01-01, together with pictures of that footer on all seven sites.
 Nothing was invented. Since v0.2 most copy comes from the content brief
 ([prompts/content-brief.md](../prompts/content-brief.md)); a few short lines the brief asked for were
 written for the package and are marked `// Written for the package.` in the source.

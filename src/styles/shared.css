@@ -819,8 +819,15 @@
   color: #1c1d21;
 }
 
+/* A site's own link colour can be too light for white, for example in its dark mode. */
+.swc-footer--lean .swc-lean__notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* On white, whatever focus colour the site uses on its own background. */
 .swc-footer--lean .swc-footer__link:focus-visible,
+.swc-footer--lean .swc-lean__notice a:focus-visible,
 .swc-footer--lean .swc-logo:focus-visible,
 .swc-footer--lean .swc-lean__summary:focus-visible {
   outline: 3px solid currentColor;

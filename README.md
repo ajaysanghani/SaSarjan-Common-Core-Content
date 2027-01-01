@@ -14,9 +14,9 @@ install a pinned version, and a change reaches a site when that site upgrades an
 | IT Vidya     | itvidya.com     |
 | Incubator.in | incubator.in    |
 
-> **Status:** the `lean` footer's heading and taglines are **draft** until the owner approves that
-> footer. All other shared content is approved (the v0.3 `/ecosystem` copy on 2026-11-29, everything
-> else on 2026-11-24).
+> **Status:** all shared content is approved (the `lean` footer's heading and taglines on 2027-01-01,
+> the v0.3 `/ecosystem` copy on 2026-11-29, everything else on 2026-11-24) and can ship on the
+> `latest` dist-tag.
 > New or reworded copy goes back to **draft** until approved again
 > ([content governance](docs/CONTENT-GOVERNANCE.md)); drafts can ship on `next` only.
 
