@@ -14,7 +14,8 @@ install a pinned version, and a change reaches a site when that site upgrades an
 | IT Vidya     | itvidya.com     |
 | Incubator.in | incubator.in    |
 
-> **Status:** all shared content is approved (the `lean` footer's heading and taglines on 2027-01-01,
+> **Status:** the `lean` footer's banner and WhatsApp invite are **draft**. All other shared content is
+> approved (the `lean` footer's heading and taglines on 2027-01-01,
 > the v0.3 `/ecosystem` copy on 2026-11-29, everything else on 2026-11-24) and can ship on the
 > `latest` dist-tag.
 > New or reworded copy goes back to **draft** until approved again
@@ -85,10 +86,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 There are three footer variants:
 
-- **`variant="lean"`** is a complete, always white `<footer>` in three thin layers, about 220px tall
-  on a desktop and half a screen on a phone. It replaces the site's own footer. First your logo,
+- **`variant="lean"`** is a complete, always white `<footer>` between two rulers in the seven brand
+  colours, about 320px tall on a desktop and under one screen on a phone. It replaces the site's own footer. First your logo,
   tagline and main links, with the rest of your links folded under "More"; then "SaSarjan Family" with
-  the other six logos and taglines; then one closing line.
+  the other six logos and taglines; then the Bharat SaSarjan banner beside an invite to its WhatsApp
+  community; then one closing line.
 
 - **`variant="full"`** (default) is a complete `<footer>` landmark for a site without a footer of
   its own. It shows the brand line (SaSarjan | स सर्जन), the common introduction, "Explore the
@@ -118,7 +120,8 @@ from a server component: inside a `"use client"` module the logo outlines are al
 
 Every block can be turned off in `site.config.ts` under `footer.sections`. `lean` uses the keys
 `ecosystemIntro` (its "About the ecosystem" link), `ecosystemLinks` (the family), `cocreator`,
-`siteLinks`, `contact` and `policies`:
+`siteLinks`, `contact`, `policies` and `community`. To say who the WhatsApp community is for, set
+`labels.communityText`:
 
 | Key              | Block                                                 | Default                                  |
 | ---------------- | ----------------------------------------------------- | ---------------------------------------- |
@@ -132,6 +135,7 @@ Every block can be turned off in `site.config.ts` under `footer.sections`. `lean
 | `contact`        | Contact email (`full`, `lean`)                        | on                                       |
 | `policies`       | Policy links (`full`, `lean`)                         | on                                       |
 | `closing`        | Closing lines (two in `full`, one in `band`)          | on                                       |
+| `community`      | Bharat SaSarjan banner and WhatsApp invite (`lean`)   | on                                       |
 
 **Condensed footer.** Pages that already show the tagline and introduction, such as `/ecosystem`,
 should render `<SharedFooter condensed />`. It drops the tagline, the introduction and the "About

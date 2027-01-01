@@ -8,6 +8,7 @@ import {
   resolveLabels,
   resolveSiteName,
 } from "../lib/resolve";
+import { CommunityRow } from "./CommunityRow";
 import { SafeLink } from "./SafeLink";
 import type { SharedFooterProps } from "./SharedFooter";
 import { SiteLogo } from "./SiteLogo";
@@ -15,8 +16,9 @@ import { SiteLogo } from "./SiteLogo";
 const MAIN_LINKS = 6;
 
 /**
- * A complete footer in three thin layers, like a family photo: this site's logo and main links in
- * front, the other six logos behind, and one closing line.
+ * A complete footer between two rulers in the seven brand colours. After the opening ruler: this site's
+ * logo and main links, the other six logos, then the Bharat SaSarjan banner and WhatsApp invite. After
+ * the closing ruler: one line with the copyright and the rest.
  */
 export function LeanFooter({
   site,
@@ -46,6 +48,11 @@ export function LeanFooter({
 
   return (
     <footer className={cx("swc-root swc-footer swc-footer--lean", className)}>
+      <div className="swc-lean__ruler swc-lean__ruler--open" aria-hidden="true">
+        <svg className="swc-lean__ruler-flower" viewBox="342 94 1228 1228" focusable="false">
+          <use href="#swc-flower" />
+        </svg>
+      </div>
       <div className="swc-lean">
         <div className="swc-lean__site">
           {own ? (
@@ -117,6 +124,10 @@ export function LeanFooter({
             </ul>
           </nav>
         ) : null}
+
+        {shows("community") ? <CommunityRow labels={labels} newTab={site.ecosystem?.openInNewTab} /> : null}
+
+        <div className="swc-lean__ruler" aria-hidden="true" />
 
         <div className="swc-lean__closing">
           {notice ? <div className="swc-lean__notice">{notice}</div> : null}

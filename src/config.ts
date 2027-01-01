@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { SiteConfig } from "./config/types";
 import {
+  communityContentSchema,
   ecosystemMessagingSchema,
   ecosystemSitesSchema,
   familyContentSchema,
@@ -11,12 +12,14 @@ import {
 } from "./config/schema";
 import { ecosystemSites } from "./content/sites";
 import { introductionContent } from "./content/introduction";
+import { communityContent } from "./content/community";
 import { familyContent } from "./content/family";
 import { defaultLabels, footerContent } from "./content/footer";
 import { ecosystemMessaging } from "./content/messaging";
 
 export {
   siteConfigSchema,
+  communityContentSchema,
   ecosystemSitesSchema,
   introductionContentSchema,
   footerContentSchema,
@@ -68,6 +71,9 @@ export function findDraftContent(): DraftItem[] {
   if (familyContent.status === "draft") {
     drafts.push({ path: "familyContent", label: "Lean footer: family heading and taglines" });
   }
+  if (communityContent.status === "draft") {
+    drafts.push({ path: "communityContent", label: "Lean footer: banner and WhatsApp invite" });
+  }
   return drafts;
 }
 
@@ -78,5 +84,6 @@ export function validateSharedContent(): void {
   introductionContentSchema.parse(introductionContent);
   footerContentSchema.parse(footerContent);
   familyContentSchema.parse(familyContent);
+  communityContentSchema.parse(communityContent);
   labelsSchema.parse(defaultLabels);
 }
