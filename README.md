@@ -88,8 +88,8 @@ There are three footer variants:
 - **`variant="lean"`** is a complete, always white `<footer>` between two rulers in the seven brand
   colours, about 320px tall on a desktop and under one screen on a phone. It replaces the site's own footer. First your logo,
   tagline and main links, with the rest of your links folded under "More"; then "SaSarjan Family" with
-  the other six logos and taglines; then the Bharat SaSarjan banner beside an invite to its WhatsApp
-  community; then one closing line.
+  the other six logos and taglines; then the Bharat SaSarjan banner, which links to its page, beside an
+  invite to its WhatsApp community; then one closing line.
 
 - **`variant="full"`** (default) is a complete `<footer>` landmark for a site without a footer of
   its own. It shows the brand line (SaSarjan | स सर्जन), the common introduction, "Explore the

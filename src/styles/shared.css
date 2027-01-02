@@ -843,11 +843,22 @@
 
 .swc-lean__banner {
   position: relative;
+  display: block;
   overflow: hidden;
   padding: 0.75rem 4.5rem 0.75rem 1rem;
   border-radius: 10px;
   background: linear-gradient(100deg, #8f1450, #b61c67);
+}
+
+/* The banner is a link, so a site's own link colours would reach it. */
+.swc-footer--lean .swc-lean__banner {
   color: #ffffff;
+  text-decoration: none;
+}
+
+.swc-footer--lean .swc-lean__banner:hover .swc-lean__banner-heading {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* A large flower growing out of the banner's right edge. */
@@ -875,6 +886,18 @@
 .swc-lean__banner-heading {
   font-size: 1.25rem;
   line-height: 1.3;
+}
+
+/* Shows that the banner leads somewhere. Drawn with borders, so nothing extra is read aloud. */
+.swc-lean__banner-heading::after {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
 }
 
 .swc-lean__banner-tagline {
@@ -964,6 +987,7 @@
 .swc-footer--lean .swc-lean__notice a:focus-visible,
 .swc-footer--lean .swc-logo:focus-visible,
 .swc-footer--lean .swc-lean__summary:focus-visible,
+.swc-footer--lean .swc-lean__banner:focus-visible,
 .swc-footer--lean .swc-lean__join:focus-visible {
   outline: 3px solid #1c1d21;
   outline-offset: 2px;

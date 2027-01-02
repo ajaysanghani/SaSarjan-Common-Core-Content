@@ -301,6 +301,7 @@ export const communityContentSchema: z.ZodType<CommunityContent> = z.strictObjec
   status,
   heading: text.max(40),
   tagline: text.max(80),
+  href: safeHref.refine((href) => classifyHref(href) === "external", "href must be an https:// address"),
   invite: z.strictObject({
     heading: text.max(60),
     text: text.max(80),

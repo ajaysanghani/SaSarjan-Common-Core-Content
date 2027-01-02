@@ -95,7 +95,7 @@ Content is typed TypeScript data validated by zod schemas in tests and at releas
 | `content/introduction.ts` | `/ecosystem` copy: 0.1 fields (eyebrow, title, lead, Vision, CoCreation, initiatives) plus the optional 0.2 sections (hero, systems diagram, participation, CoCreator, closing) and `seo` |
 | `content/footer.ts`       | ecosystem blurb, contact, copyright holder, policy links, brand line, CoCreator block, closing lines, default labels                                                                      |
 | `content/family.ts`       | the lean footer's heading, sub-line and the seven taglines, in the brand sheet's order                                                                                                    |
-| `content/community.ts`    | the lean footer's banner, and the WhatsApp invite with its link                                                                                                                           |
+| `content/community.ts`    | the lean footer's banner with its link, and the WhatsApp invite with its link                                                                                                             |
 | `content/logos.ts`        | outlines and colours of the seven logos, from the owner's brand kit; not text, so no `status`                                                                                             |
 | site `site.config.ts`     | per-site config, validated by `defineSiteConfig`, including the optional CoCreator destination (`cocreator`)                                                                              |
 

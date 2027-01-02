@@ -211,6 +211,19 @@ describe("lean footer: rulers, banner and WhatsApp invite", () => {
     ).toHaveAttribute("href", communityContent.invite.href);
   });
 
+  it("makes the whole banner one link to the Bharat SaSarjan page, in a new tab only when configured", () => {
+    const banner = () => screen.getByRole("link", { name: /^Bharat SaSarjan Together, let us solve/ });
+    renderLean({ siteId: "incubator" });
+    expect(banner()).toHaveAttribute("href", "https://www.incubator.in/bharat-sasarjan");
+    expect(banner()).not.toHaveAttribute("target");
+    expect(within(banner()).getByRole("heading", { level: 2, name: "Bharat SaSarjan" })).toBeInTheDocument();
+    document.body.replaceChildren();
+    renderLean({ siteId: "itvidya", ecosystem: { openInNewTab: true } });
+    expect(banner()).toHaveAttribute("target", "_blank");
+    expect(banner()).toHaveAttribute("rel", "noopener noreferrer");
+    expect(banner()).toHaveTextContent("(opens in a new tab)");
+  });
+
   it("lets a site word the invite for its own readers, or leave the row out", () => {
     renderLean({ siteId: "nanhasitara", labels: { communityText: "For adults." } });
     expect(screen.getByText("For adults.")).toBeInTheDocument();

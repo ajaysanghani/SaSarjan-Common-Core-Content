@@ -12,7 +12,8 @@ Extend `variant="lean"` of `SharedFooter`. Keep it white, lean, and the same on 
    family site in its logo's colour, with the family's flower in the middle.
 2. **Links.** As today: the site's logo and main links with "More", then the SaSarjan Family logos.
 3. **Banner and invite.** One row on a desktop (64rem and up), stacked on a phone.
-   - Banner: "Bharat SaSarjan" and "Together, let us solve the unsolved problems", word for word.
+   - Banner: "Bharat SaSarjan" and "Together, let us solve the unsolved problems", word for word. The
+     whole banner links to <https://www.incubator.in/bharat-sasarjan> (the owner, 2027-01-02).
    - Invite: encourages people to join the Bharat SaSarjan WhatsApp Community, with one clear button.
 4. **Closing ruler.** The same seven colours, thinner, within the content width, no flower.
 5. **Closing line.** Copyright, the site's notice, About the ecosystem, contact and policies.

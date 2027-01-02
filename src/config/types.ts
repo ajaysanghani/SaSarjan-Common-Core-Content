@@ -305,6 +305,8 @@ export interface CommunityContent {
   heading: string;
   /** "Together, let us solve the unsolved problems" */
   tagline: string;
+  /** The Bharat SaSarjan page that the banner opens. */
+  href: string;
   invite: {
     heading: string;
     /** One short line on who it is for or what happens there. */
